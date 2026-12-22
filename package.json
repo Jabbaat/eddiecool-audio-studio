@@ -1,0 +1,39 @@
+{
+  "name": "eddiecool-audio-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Eddiecool Audio Studio — Bauhaus Speler, Video-naar-Audio Ripper en Waveform Editor in één modulaire app.",
+  "scripts": {
+    "postinstall": "node scripts/copy-ffmpeg.mjs",
+    "ffmpeg:copy": "node scripts/copy-ffmpeg.mjs",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "android:sync": "npm run build && npx cap sync android",
+    "android:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "@ffmpeg/core": "^0.12.10",
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^4.1.0"
+  }
+}

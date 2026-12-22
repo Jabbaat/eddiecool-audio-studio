@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/ffmpeg/
+.vite/
+.idea/
+android/.idea/
+android/.kotlin/
+*.local

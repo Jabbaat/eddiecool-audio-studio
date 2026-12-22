@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Eddiecool Audio Studio</string>
+    <string name="title_activity_main">Eddiecool Audio Studio</string>
+    <string name="package_name">nl.eddiecool.audiostudio</string>
+    <string name="custom_url_scheme">nl.eddiecool.audiostudio</string>
+</resources>

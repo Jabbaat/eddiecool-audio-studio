@@ -1,0 +1,1113 @@
+@import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource/space-mono/400.css";
+@import "@fontsource/space-mono/700.css";
+
+/* ============================================================================
+   Bauhaus & Geometrisch Design System
+   Primaire kleuren: Blauw (Speler / Driehoek), Rood (Ripper / Cirkel), Geel (Editor / Vierkant)
+   ============================================================================ */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  --bh-red: #D62828;
+  --bh-red-strong: #B91C1C;
+  --bh-yellow: #F2B705;
+  --bh-yellow-ink: #111111;
+  --bh-blue: #1D4ED8;
+  --bh-blue-strong: #1E40AF;
+
+  --bh-bg: light-dark(#F6F3EA, #111214);
+  --bh-surface: light-dark(#FFFFFF, #1A1C20);
+  --bh-surface-alt: light-dark(#ECE7D8, #22252B);
+  --bh-ink: light-dark(#111111, #F6F3EA);
+  --bh-muted: light-dark(#4B4B46, #A8A69E);
+  --bh-border: light-dark(#111111, #E8E3D5);
+  --bh-grid-dot: light-dark(rgba(17, 17, 17, 0.1), rgba(246, 243, 234, 0.08));
+  --bh-shadow: light-dark(#111111, #000000);
+
+  --bh-font-sans: "Space Grotesk Variable", "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --bh-font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --bh-border-w: 2.5px;
+  --bh-rail-w: 236px;
+  --bh-nav-h: 72px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bh-bg);
+  background-image: radial-gradient(var(--bh-grid-dot) 1.25px, transparent 1.25px);
+  background-size: 20px 20px;
+  color: var(--bh-ink);
+  font-family: var(--bh-font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.font-mono-tech {
+  font-family: var(--bh-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   App Shell Layout (Bauhaus Asymmetric Grid)
+   ============================================================================ */
+
+.studio-app {
+  min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.studio-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  padding: calc(0.55rem + env(safe-area-inset-top, 0px)) 0.85rem 0.55rem;
+  background: var(--bh-surface);
+  border-bottom: 3px solid var(--bh-border);
+  width: 100%;
+  max-width: 100%;
+}
+
+.studio-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  background: var(--bh-bg);
+  border: 2.5px solid var(--bh-border);
+  box-shadow: 3px 3px 0 var(--bh-shadow);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.brand-sub {
+  display: none;
+  font-family: var(--bh-font-mono);
+  font-size: 0.68rem;
+  color: var(--bh-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (min-width: 600px) {
+  .brand-title {
+    font-size: 1rem;
+  }
+  .brand-sub {
+    display: block;
+  }
+}
+
+.topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: 100%;
+}
+
+.studio-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.studio-nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: var(--bh-surface);
+  border-top: 3px solid var(--bh-border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.studio-main {
+  padding: 1rem 1rem calc(var(--bh-nav-h) + 5.5rem + env(safe-area-inset-bottom, 0px));
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.module-panel[hidden] {
+  display: none !important;
+}
+
+@media (min-width: 900px) {
+  .studio-body {
+    grid-template-columns: var(--bh-rail-w) 1fr;
+    align-items: start;
+  }
+
+  .studio-nav {
+    position: sticky;
+    top: 64px;
+    height: calc(100dvh - 64px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem 1rem;
+    border-top: none;
+    border-right: 3px solid var(--bh-border);
+    background: var(--bh-surface);
+  }
+
+  .studio-main {
+    padding: 1.5rem 2rem 7rem;
+  }
+}
+
+/* ============================================================================
+   Bauhaus Geometric Navigation Items (Triangle / Circle / Square)
+   ============================================================================ */
+
+.nav-geo-btn {
+  appearance: none;
+  border: none;
+  border-right: 2px solid var(--bh-border);
+  background: transparent;
+  color: var(--bh-ink);
+  padding: 0.65rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  font-family: var(--bh-font-sans);
+  font-weight: 700;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  transition: background-color 140ms ease, transform 100ms ease;
+}
+
+.nav-geo-btn:last-child {
+  border-right: none;
+}
+
+.nav-geo-btn .nav-sub {
+  display: none;
+  font-family: var(--bh-font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  opacity: 0.85;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.nav-geo-btn[data-route="player"][aria-current="page"] {
+  background: var(--bh-blue);
+  color: #ffffff;
+}
+
+.nav-geo-btn[data-route="ripper"][aria-current="page"] {
+  background: var(--bh-red);
+  color: #ffffff;
+}
+
+.nav-geo-btn[data-route="editor"][aria-current="page"] {
+  background: var(--bh-yellow);
+  color: var(--bh-yellow-ink);
+}
+
+.nav-geo-btn[aria-current="page"] .geo-glyph {
+  transform: scale(1.12);
+}
+
+@media (min-width: 900px) {
+  .nav-geo-btn {
+    border: 2.5px solid var(--bh-border);
+    box-shadow: 4px 4px 0 var(--bh-shadow);
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 0.9rem 1rem;
+    gap: 0.85rem;
+    text-align: left;
+    font-size: 0.9rem;
+    background: var(--bh-bg);
+  }
+
+  .nav-geo-btn:last-child {
+    border-right: 2.5px solid var(--bh-border);
+  }
+
+  .nav-geo-btn:hover:not([aria-current="page"]) {
+    background: var(--bh-surface-alt);
+    transform: translate(-1px, -1px);
+  }
+
+  .nav-geo-btn .nav-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-geo-btn .nav-sub {
+    display: block;
+  }
+}
+
+.nav-legend {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .nav-legend {
+    display: block;
+    margin-top: auto;
+    padding: 0.85rem;
+    border: 2px solid var(--bh-border);
+    background: var(--bh-bg);
+    font-family: var(--bh-font-mono);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--bh-muted);
+  }
+}
+
+/* ============================================================================
+   Geometric Primitives & Bauhaus Blocks
+   ============================================================================ */
+
+.geo-glyph {
+  display: inline-block;
+  flex-shrink: 0;
+  transition: transform 140ms ease;
+}
+
+.bh-shape-triangle {
+  width: 0;
+  height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 16px solid var(--bh-blue);
+  display: inline-block;
+}
+
+.nav-geo-btn[aria-current="page"] .bh-shape-triangle {
+  border-left-color: #ffffff;
+}
+
+.bh-shape-circle {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--bh-red);
+  border: 2px solid var(--bh-border);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.nav-geo-btn[aria-current="page"] .bh-shape-circle {
+  background: #ffffff;
+  border-color: #111111;
+}
+
+.bh-shape-square {
+  width: 16px;
+  height: 16px;
+  background: var(--bh-yellow);
+  border: 2px solid var(--bh-border);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.nav-geo-btn[aria-current="page"] .bh-shape-square {
+  background: #111111;
+  border-color: #111111;
+}
+
+.bh-card {
+  background: var(--bh-surface);
+  border: 2.5px solid var(--bh-border);
+  box-shadow: 5px 5px 0 var(--bh-shadow);
+  padding: 1.15rem;
+  min-width: 0;
+}
+
+.bh-card-accent-blue {
+  border-top: 8px solid var(--bh-blue);
+}
+
+.bh-card-accent-red {
+  border-top: 8px solid var(--bh-red);
+}
+
+.bh-card-accent-yellow {
+  border-top: 8px solid var(--bh-yellow);
+}
+
+.bh-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2.5px solid var(--bh-border);
+}
+
+.bh-module-title {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.bh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border: 2px solid var(--bh-border);
+  background: var(--bh-bg);
+  font-family: var(--bh-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bh-led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bh-border);
+  background: var(--bh-muted);
+  display: inline-block;
+}
+
+.bh-led[data-state="ready"] {
+  background: #16a34a;
+}
+
+.bh-led[data-state="loading"],
+.bh-led[data-state="busy"] {
+  background: var(--bh-yellow);
+  animation: bh-pulse 0.9s infinite alternate;
+}
+
+.bh-led[data-state="error"] {
+  background: var(--bh-red);
+}
+
+@keyframes bh-pulse {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+/* ============================================================================
+   Buttons, Inputs & Ranges
+   ============================================================================ */
+
+.bh-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border: 2.5px solid var(--bh-border);
+  background: var(--bh-surface);
+  color: var(--bh-ink);
+  font-family: var(--bh-font-sans);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--bh-shadow);
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+}
+
+.bh-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--bh-shadow);
+}
+
+.bh-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--bh-shadow);
+}
+
+.bh-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.bh-btn-blue {
+  background: var(--bh-blue);
+  color: #ffffff;
+}
+
+.bh-btn-red {
+  background: var(--bh-red);
+  color: #ffffff;
+}
+
+.bh-btn-yellow {
+  background: var(--bh-yellow);
+  color: var(--bh-yellow-ink);
+}
+
+.bh-btn-ink {
+  background: var(--bh-ink);
+  color: var(--bh-bg);
+}
+
+.bh-btn-sm {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.74rem;
+  box-shadow: 2px 2px 0 var(--bh-shadow);
+}
+
+.bh-icon-btn {
+  appearance: none;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--bh-border);
+  background: var(--bh-surface);
+  color: var(--bh-ink);
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.bh-icon-btn:hover:not(:disabled) {
+  background: var(--bh-surface-alt);
+}
+
+.bh-input,
+.bh-select,
+.bh-textarea {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 2.5px solid var(--bh-border);
+  background: var(--bh-bg);
+  color: var(--bh-ink);
+  font-family: var(--bh-font-sans);
+  font-size: 0.9rem;
+}
+
+.bh-textarea {
+  font-family: var(--bh-font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.bh-input:focus-visible,
+.bh-select:focus-visible,
+.bh-textarea:focus-visible,
+.bh-btn:focus-visible,
+.bh-icon-btn:focus-visible,
+.nav-geo-btn:focus-visible {
+  outline: 3px solid var(--bh-yellow);
+  outline-offset: 2px;
+}
+
+.bh-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  background: var(--bh-surface-alt);
+  border: 2px solid var(--bh-border);
+  cursor: pointer;
+}
+
+.bh-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 22px;
+  background: var(--bh-ink);
+  border: 2px solid var(--bh-border);
+  cursor: grab;
+}
+
+.bh-range-blue::-webkit-slider-thumb { background: var(--bh-blue); }
+.bh-range-red::-webkit-slider-thumb { background: var(--bh-red); }
+.bh-range-yellow::-webkit-slider-thumb { background: var(--bh-yellow); }
+
+.bh-bg-red { background: var(--bh-red); color: #ffffff; }
+.bh-bg-blue { background: var(--bh-blue); color: #ffffff; }
+.bh-bg-yellow { background: var(--bh-yellow); color: var(--bh-yellow-ink); }
+
+/* ============================================================================
+   Segmented Tabs & Bauhaus Keys
+   ============================================================================ */
+
+.bh-seg-group {
+  display: inline-flex;
+  border: 2.5px solid var(--bh-border);
+  background: var(--bh-bg);
+}
+
+.bh-seg-btn {
+  appearance: none;
+  border: none;
+  border-right: 2px solid var(--bh-border);
+  background: transparent;
+  color: var(--bh-ink);
+  padding: 0.45rem 0.9rem;
+  font-family: var(--bh-font-sans);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.bh-seg-btn:last-child {
+  border-right: none;
+}
+
+.bh-seg-btn[aria-pressed="true"],
+.bh-seg-btn[aria-selected="true"] {
+  background: var(--bh-ink);
+  color: var(--bh-bg);
+}
+
+.format-keys {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 0.5rem;
+}
+
+.format-key {
+  appearance: none;
+  border: 2.5px solid var(--bh-border);
+  background: var(--bh-bg);
+  color: var(--bh-ink);
+  padding: 0.65rem 0.5rem;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  box-shadow: 3px 3px 0 var(--bh-shadow);
+}
+
+.format-key[aria-checked="true"] {
+  background: var(--bh-red);
+  color: #ffffff;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--bh-shadow);
+}
+
+.format-key.format-key-editor[aria-checked="true"] {
+  background: var(--bh-yellow);
+  color: var(--bh-yellow-ink);
+}
+
+/* ============================================================================
+   Persistent Bauhaus Mini-Player Dock
+   ============================================================================ */
+
+.mini-dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--bh-nav-h) + env(safe-area-inset-bottom, 0px));
+  z-index: 35;
+  background: var(--bh-surface);
+  border-top: 3px solid var(--bh-border);
+  padding: 0.55rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  box-shadow: 0 -4px 0 var(--bh-shadow);
+}
+
+.mini-dock[hidden] {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .mini-dock {
+    left: var(--bh-rail-w);
+    bottom: 0;
+  }
+}
+
+.mini-dock-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 4px;
+  background: var(--bh-blue);
+  width: var(--progress, 0%);
+  pointer-events: none;
+}
+
+/* ============================================================================
+   Player Lists, Artwork & Lyrics
+   ============================================================================ */
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.track-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border: 2px solid var(--bh-border);
+  background: var(--bh-bg);
+}
+
+@media (max-width: 560px) {
+  .track-row {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+  .track-actions {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+}
+
+.track-row.is-active {
+  border-color: var(--bh-blue);
+  background: color-mix(in srgb, var(--bh-blue) 12%, var(--bh-surface));
+  box-shadow: 3px 3px 0 var(--bh-blue);
+}
+
+.track-art {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--bh-border);
+  background: var(--bh-surface-alt);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.track-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.track-meta {
+  min-width: 0;
+  cursor: pointer;
+}
+
+.track-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-sub {
+  font-family: var(--bh-font-mono);
+  font-size: 0.72rem;
+  color: var(--bh-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.85rem;
+}
+
+.playlist-card {
+  border: 2.5px solid var(--bh-border);
+  background: var(--bh-bg);
+  box-shadow: 4px 4px 0 var(--bh-shadow);
+  padding: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.mosaic-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 2px solid var(--bh-border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  overflow: hidden;
+  background: var(--bh-surface-alt);
+}
+
+.mosaic-cell {
+  display: grid;
+  place-items: center;
+  border: 0.5px solid var(--bh-border);
+  overflow: hidden;
+}
+
+.mosaic-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ============================================================================
+   Waveform Canvas & Dropzone
+   ============================================================================ */
+
+.drop-zone {
+  border: 3px dashed var(--bh-border);
+  background: var(--bh-bg);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.drop-zone.is-dragover,
+.drop-zone:hover {
+  background: var(--bh-surface-alt);
+}
+
+.waveform-stage {
+  position: relative;
+  border: 2.5px solid var(--bh-border);
+  background: var(--bh-bg);
+  box-shadow: 4px 4px 0 var(--bh-shadow);
+  overflow: hidden;
+}
+
+.waveform-canvas {
+  display: block;
+  width: 100%;
+  height: 210px;
+  touch-action: none;
+  cursor: ew-resize;
+}
+
+.progress-track {
+  width: 100%;
+  height: 18px;
+  border: 2.5px solid var(--bh-border);
+  background: var(--bh-bg);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--bh-red);
+  transition: width 160ms linear;
+}
+
+.progress-fill-yellow {
+  background: var(--bh-yellow);
+}
+
+/* ============================================================================
+   Bauhaus Spinning Cassette Visual (Ripper Progress)
+   ============================================================================ */
+
+.bauhaus-reel {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 3px solid var(--bh-border);
+  background: conic-gradient(var(--bh-red) 0 90deg, var(--bh-yellow) 90deg 180deg, var(--bh-blue) 180deg 270deg, var(--bh-bg) 270deg 360deg);
+  animation: bh-spin 1.6s linear infinite;
+}
+
+@keyframes bh-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================================================
+   Now Playing & Lyrics View
+   ============================================================================ */
+
+.np-dialog {
+  width: min(760px, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 2rem);
+  padding: 0;
+  margin: auto;
+  border: 3px solid var(--bh-border);
+  background: var(--bh-surface);
+  color: var(--bh-ink);
+  box-shadow: 8px 8px 0 var(--bh-shadow);
+}
+
+.np-dialog::backdrop,
+.bh-dialog::backdrop {
+  background: rgba(17, 17, 17, 0.65);
+  backdrop-filter: blur(2px);
+}
+
+.lyrics-scroll {
+  max-height: 290px;
+  overflow-y: auto;
+  border: 2px solid var(--bh-border);
+  background: var(--bh-bg);
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.lyric-line {
+  background: none;
+  border: none;
+  text-align: left;
+  color: var(--bh-muted);
+  font-family: var(--bh-font-sans);
+  cursor: pointer;
+  padding: 0.25rem 0.4rem;
+  line-height: 1.45;
+  border-left: 4px solid transparent;
+}
+
+.lyric-line.is-active {
+  color: var(--bh-ink);
+  font-weight: 800;
+  border-left-color: var(--bh-blue);
+  background: color-mix(in srgb, var(--bh-blue) 12%, transparent);
+}
+
+/* ============================================================================
+   Modals & Top-Layer Popover Toasts (Modern Web Guidance)
+   ============================================================================ */
+
+.bh-dialog {
+  width: min(520px, calc(100vw - 2rem));
+  padding: 0;
+  margin: auto;
+  border: 3px solid var(--bh-border);
+  background: var(--bh-surface);
+  color: var(--bh-ink);
+  box-shadow: 7px 7px 0 var(--bh-shadow);
+}
+
+.bh-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 2.5px solid var(--bh-border);
+}
+
+.bh-dialog-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  flex: 1;
+}
+
+.bh-dialog-body {
+  padding: 1rem;
+}
+
+.bh-dialog-text {
+  margin: 0 0 0.75rem;
+  line-height: 1.5;
+}
+
+.bh-dialog-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-top: 2px solid var(--bh-border);
+  background: var(--bh-bg);
+}
+
+.bh-details summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+.bh-code-pre {
+  margin: 0.5rem 0 0;
+  padding: 0.6rem;
+  border: 2px solid var(--bh-border);
+  background: var(--bh-bg);
+  font-family: var(--bh-font-mono);
+  font-size: 0.72rem;
+  overflow: auto;
+  max-height: 180px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.toast-region {
+  position: fixed;
+  top: calc(0.9rem + env(safe-area-inset-top, 0px));
+  right: 0.9rem;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+  max-width: min(360px, calc(100vw - 1.8rem));
+}
+
+.bh-toast {
+  position: relative;
+  inset: auto;
+  margin: 0;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border: 2.5px solid var(--bh-border);
+  background: var(--bh-surface);
+  color: var(--bh-ink);
+  box-shadow: 4px 4px 0 var(--bh-shadow);
+  font-size: 0.86rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 160ms ease, transform 160ms ease, display 160ms ease;
+  transition-behavior: allow-discrete;
+}
+
+.bh-toast:is(:popover-open, .\:popover-open) {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bh-toast[data-tone="success"] { border-left: 8px solid var(--bh-blue); }
+.bh-toast[data-tone="warn"] { border-left: 8px solid var(--bh-yellow); }
+.bh-toast[data-tone="error"] { border-left: 8px solid var(--bh-red); }
+.bh-toast[data-tone="info"] { border-left: 8px solid var(--bh-ink); }
+
+.bh-toast-close {
+  margin-left: auto;
+  border: 1.5px solid var(--bh-border);
+  background: var(--bh-bg);
+  color: var(--bh-ink);
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Theme toggle icon branching without JS-only class dependence */
+.theme-toggle-btn .icon-sun { display: none; }
+.theme-toggle-btn .icon-moon { display: inline; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle-btn .icon-sun {
+    display: inline;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-toggle-btn .icon-moon {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle-btn .icon-sun {
+  display: inline;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-toggle-btn .icon-moon {
+  display: none;
+}
+
+/* Confetti pieces */
+.bh-confetti {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid #111111;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

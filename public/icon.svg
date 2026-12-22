@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Eddiecool Audio Studio">
+  <rect width="512" height="512" fill="#F6F3EA"/>
+  <rect x="24" y="24" width="464" height="464" fill="none" stroke="#111111" stroke-width="20"/>
+  <rect x="64" y="268" width="168" height="168" fill="#F2B705" stroke="#111111" stroke-width="14"/>
+  <circle cx="152" cy="156" r="84" fill="#D62828" stroke="#111111" stroke-width="14"/>
+  <polygon points="278,92 448,256 278,420" fill="#1D4ED8" stroke="#111111" stroke-width="14" stroke-linejoin="miter"/>
+</svg>

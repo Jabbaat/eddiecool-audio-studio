@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var saved = localStorage.getItem('eddiecool-color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+        }
+      } catch (e) {}
+    </script>
+    <title>Eddiecool Audio Studio — Bauhaus</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+    <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <script defer src="./vendor/jsmediatags.min.js"></script>
+  </head>
+  <body>
+    <div id="app-root" class="studio-app"></div>
+
+    <!-- Screenreader live region (fallback when ariaNotify is unavailable) -->
+    <p class="sr-only">Schermlezer-meldingen</p>
+    <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Top-layer toast region (popover="manual") -->
+    <div id="toast-region" class="toast-region" role="region" aria-label="Meldingen"></div>
+
+    <!-- Global Error Modal Dialog (light-dismiss with JS fallback) -->
+    <dialog id="studio-error-dialog" class="bh-dialog" closedby="any" aria-labelledby="error-dialog-title">
+      <div class="bh-dialog-head bh-bg-red">
+        <span class="bh-shape-circle" aria-hidden="true"></span>
+        <h2 id="error-dialog-title" class="bh-dialog-title">Foutmelding</h2>
+        <button type="button" class="bh-icon-btn bh-dialog-close" data-close-dialog aria-label="Sluiten">✕</button>
+      </div>
+      <div class="bh-dialog-body">
+        <p id="error-dialog-msg" class="bh-dialog-text"></p>
+        <details id="error-dialog-details-wrap" class="bh-details" hidden>
+          <summary>Technische details</summary>
+          <pre id="error-dialog-details" class="bh-code-pre"></pre>
+        </details>
+      </div>
+      <div class="bh-dialog-foot">
+        <button type="button" class="bh-btn bh-btn-ink" data-close-dialog>Sluiten</button>
+      </div>
+    </dialog>
+
+    <!-- Global Confirm Modal Dialog -->
+    <dialog id="studio-confirm-dialog" class="bh-dialog" closedby="any" aria-labelledby="confirm-dialog-title">
+      <div class="bh-dialog-head bh-bg-yellow">
+        <span class="bh-shape-square" aria-hidden="true"></span>
+        <h2 id="confirm-dialog-title" class="bh-dialog-title">Bevestigen</h2>
+        <button type="button" class="bh-icon-btn bh-dialog-close" data-confirm-cancel aria-label="Sluiten">✕</button>
+      </div>
+      <div class="bh-dialog-body">
+        <p id="confirm-dialog-msg" class="bh-dialog-text"></p>
+      </div>
+      <div class="bh-dialog-foot">
+        <button type="button" class="bh-btn" data-confirm-cancel>Annuleren</button>
+        <button type="button" class="bh-btn bh-btn-red" id="confirm-dialog-ok">Bevestigen</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
